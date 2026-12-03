@@ -42,9 +42,9 @@ public class StudentController {
 
 
     @PutMapping("/{id}")
-    public String updateStudent(@PathVariable Long id , @RequestBody String student)
+    public Student updateStudent(@PathVariable Long id , @RequestBody Student student)
     {
-        return "Student with id"+ id +"updated";
+        return studentService.updateStudent(id,student);
     }
 
 
