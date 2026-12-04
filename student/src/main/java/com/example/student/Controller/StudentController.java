@@ -47,6 +47,12 @@ public class StudentController {
         return studentService.updateStudent(id,student);
     }
 
+    @PatchMapping("/{id}")
+    public Student patchStudent(@PathVariable Long id, @RequestBody Student student)
+    {
+        return studentService.patchStudent(id,student);
+    }
+
 
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id)

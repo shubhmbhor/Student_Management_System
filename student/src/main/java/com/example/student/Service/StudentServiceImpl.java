@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class StudentServiceImpl implements StudentService{
+public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
 
@@ -41,8 +41,7 @@ public class StudentServiceImpl implements StudentService{
     @Override
     public Student updateStudent(Long id, Student student) {
         Student existingStudent = studentRepository.findById(id).orElse(null);
-        if(existingStudent!=null)
-        {
+        if (existingStudent != null) {
             existingStudent.setFirstName(student.getFirstName());
             existingStudent.setLastName(student.getLastName());
             existingStudent.setEmail(student.getEmail());
@@ -55,6 +54,28 @@ public class StudentServiceImpl implements StudentService{
 
     @Override
     public Student patchStudent(Long id, Student student) {
+        Student existingStudent = studentRepository.findById(id).orElse(null);
+        if(existingStudent!=null)
+        {
+            if(student.getFirstName()!=null)
+            {
+                existingStudent.setFirstName(student.getFirstName());
+            }
+            if(student.getLastName()!=null)
+            {
+                existingStudent.setLastName(student.getLastName());
+            }
+            if(student.getEmail()!=null)
+            {
+                existingStudent.setEmail(student.getEmail());
+            }
+            if(student.getCourse()!=null)
+            {
+                existingStudent.setCourse(student.getCourse());
+            }
+
+            return  studentRepository.save(existingStudent);
+        }
         return null;
     }
 }
